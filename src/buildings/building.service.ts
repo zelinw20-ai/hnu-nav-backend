@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Buildings } from "./building.entity.js";
-import { Repository } from "typeorm";
+import { Like, Repository } from "typeorm";
 
 @Injectable()
 export class BuildingService{
@@ -13,6 +13,15 @@ export class BuildingService{
     
         findAll(){
             return this.repo.find()
+        }
+
+        async search(q:string){
+            return this.repo.find({
+                where:{
+                    name:Like(`%${q}%`)
+                },
+                take:10
+            })
         }
 
         async findOne(osmId:string){

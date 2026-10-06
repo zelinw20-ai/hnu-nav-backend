@@ -1,6 +1,6 @@
 import { Controller, Get, Param } from "@nestjs/common";
 import { BuildingService } from "./building.service.js";
-import { ParamsTokenFactory } from "@nestjs/core/internal";
+import { Query } from "@nestjs/common";
 
 @Controller('buildings')
 export class BuildingController{
@@ -9,6 +9,11 @@ export class BuildingController{
     @Get()
     findAll(){
         return this.service.findAll()
+    }
+
+    @Get('search')
+    search(@Query('query') query:string){
+        return this.service.search(query)
     }
 
     @Get(':osmId')
