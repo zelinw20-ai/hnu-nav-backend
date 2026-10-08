@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Buildings } from './buildings/building.entity.js';
 import { BuildingModule } from './buildings/building.module.js';
+import { RouteModule } from './route/route.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -22,7 +23,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       entities: [Buildings],
       synchronize: true,
     }),
-    BuildingModule
+    BuildingModule,
+    RouteModule
   ],
   controllers: [AppController],
   providers: [AppService],
