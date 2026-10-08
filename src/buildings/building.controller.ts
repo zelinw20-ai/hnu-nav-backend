@@ -20,4 +20,5 @@ export class BuildingController{
     findOne(@Param('osmId') osmId:string){
         return this.service.findOne(osmId)
     }
+
 }

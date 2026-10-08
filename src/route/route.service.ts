@@ -1,10 +1,13 @@
 import { buildGraph } from "./utils/graph.js";
-import { Injectable } from "@nestjs/common";
+import { Injectable,OnModuleInit } from "@nestjs/common";
 import  type { Graph } from "./utils/Type.js";
 import { snap, findPath } from "./utils/astar.js";
 @Injectable()
 export class RouteService{
     cacheGraph:Graph
+    async onModuleInit(){
+        this.cacheGraph=await buildGraph()
+    }
     constructor(){
         if(this.cacheGraph===null){
             buildGraph().then((graph)=>{
