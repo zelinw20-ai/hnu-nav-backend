@@ -18,6 +18,13 @@ export class RouteService{
         const startKey=snap(this.cacheGraph,[start[0],start[1]])
         const endKey=snap(this.cacheGraph,[end[0],end[1]])
         const path=findPath(this.cacheGraph,startKey,endKey)
-        return path
+        if(path===null){
+            return null
+        }
+        const result=path.map((item)=>{
+            const arr=item.split(',')
+            return [Number(arr[0]),Number(arr[1])]
+        })
+        return result
     }
 }

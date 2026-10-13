@@ -7,6 +7,11 @@ export class RouteController{
 
     @Post()
     route(@Body()body:{start:number[],end:number[]}){
-        return this.service.searchRoad(body.start,body.end)
+        return {
+            code:200,
+            data:{
+                path:this.service.searchRoad(body.start,body.end)
+            }
+        }
     }
 }
