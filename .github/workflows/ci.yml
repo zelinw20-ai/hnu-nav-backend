@@ -26,10 +26,7 @@ jobs:
         run: npm run lint
 
       - name: 测试
-        run: npm run test
-
-          cache: npm                      # 缓存依赖，第二次起快很多
-
+        run: npm run test                  # 缓存依赖，第二次起快很多
       - name: 安装依赖
         run: npm ci                       # 严格按 package-lock.json 装（快且可复现）
 
