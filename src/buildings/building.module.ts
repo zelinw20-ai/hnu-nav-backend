@@ -7,7 +7,8 @@ import { BuildingService} from "./building.service.js";
 @Module({
     imports:[TypeOrmModule.forFeature([Buildings])],
     controllers:[BuildingController],
-    providers:[BuildingService]
+    providers:[BuildingService],
+    exports:[BuildingService],
 })
 
 export class BuildingModule{}

@@ -17,6 +17,11 @@ export class BuildingService{
 
         async search(q:string){
             return this.repo.find({
+                select:{
+                    osmId:true,
+                    name:true,
+                    description:true
+                },
                 where:{
                     name:Like(`%${q}%`)
                 },

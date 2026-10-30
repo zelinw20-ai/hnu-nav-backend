@@ -1,0 +1,43 @@
+name: CI                                  # 在 Actions 页面显示的名字
+
+on:
+  push:                                   # 什么情况触发
+    branches: [dev, main]                 #   推 dev 或 main 时
+  pull_request:                           # 开 PR 时也跑（以后有用）
+    branches: [dev, main]
+  workflow_dispatch:                      # 手动触发按钮（可选但建议加）
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest                # 跑在 Linux（命令和本地 Windows 一致）
+
+    steps:
+      - uses: actions/checkout@v4         # 拉取你的代码到 CI 机器
+
+      - uses: actions/setup-node@v4       # 装 Node
+        with:
+          node-version: 22                # 你本地 24，用 22 LTS 更稳，和前端一致
+          cache: npm                      # 缓存依赖，第二次起快很多
+
+      - name: 安装依赖
+        run: npm ci                       # 严格按 package-lock.json 装（快且可复现）
+
+      - name: Lint
+        run: npm run lint
+
+      - name: 测试
+        run: npm run test
+
+          cache: npm                      # 缓存依赖，第二次起快很多
+
+      - name: 安装依赖
+        run: npm ci                       # 严格按 package-lock.json 装（快且可复现）
+
+      - name: Lint
+        run: npm run lint
+
+      - name: 测试
+        run: npm run test
+
+      - name: 构建
+        run: npm run build

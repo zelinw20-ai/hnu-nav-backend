@@ -14,4 +14,10 @@ export class Buildings{
 
     @Column({nullable:true,type:'text'})
     description:string
+
+    @Column({nullable:true,type:'double'})
+    lon:number
+
+    @Column({nullable:true,type:'double'})
+    lat:number
 }

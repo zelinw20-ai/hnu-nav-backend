@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { llmModule } from './llm/llm.module.js';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -28,6 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     BuildingModule,
     RouteModule,
+    llmModule,
     ConfigModule.forRoot({
       isGlobal: true,
     })
