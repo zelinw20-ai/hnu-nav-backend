@@ -16,6 +16,7 @@ export class llmService{
     ){
         
     }
+    
     async chat(messages:ChatMessage[],maxTryCount:number=8):Promise<llmReturn>{
         console.log(messages)
         const toolCalled=new Set<string>()
