@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: 22
 
-
+      - run: npm ci
+      - run: npm run build
       # ① 传 dist（编译产物）
       - uses: easingthemes/ssh-deploy@v6
         with:

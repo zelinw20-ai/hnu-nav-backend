@@ -10,7 +10,7 @@ import path from 'path'
             const clean=ring.filter((p:number[])=>Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]))
             const result = clean.filter((p: number[], i: number) =>
               i === 0 || p[0] !== clean[i-1][0] || p[1] !== clean[i-1][1])
-          if (result.length >= 2) {                       // 线至少 2 个点
+          if (result.length >= 2) {                       // 线至少 2 个点;
               roads.push({ vertices: result})
           }
         }
