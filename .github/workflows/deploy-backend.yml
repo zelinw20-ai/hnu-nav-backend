@@ -1,0 +1,46 @@
+name: deploy-backend
+on:
+  push:
+    branches: [dev]              # 你的后端工作在 dev 分支
+  workflow_dispatch:             # 也能手动触发
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+
+      # ① 传 dist（编译产物）
+      - uses: easingthemes/ssh-deploy@v6
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY  }}   # 复用前端那把 key
+          ARGS: "-rlgoDzvc -i --delete"
+          SOURCE: "dist/"
+          REMOTE_HOST: ${{ secrets.SERVER_HOST}}      # 106.14.198.101
+          REMOTE_USER: root
+          TARGET: "/opt/hnu-backend/dist"
+
+      # ② 传 public（road.geojson，别漏！）
+      - uses: easingthemes/ssh-deploy@v6
+        with:
+          SSH_PRIVATE_KEY: ${{  secrets.SSH_PRIVATE_KEY  }}
+          ARGS: "-rlgoDzvc -i --delete"
+          SOURCE: "public/"
+          REMOTE_HOST: ${{secrets.SERVER_HOS }}
+          REMOTE_USER: root
+          TARGET: "/opt/backend/public"
+
+      # ③ ssh 重启进程
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOS }}
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /opt/backend
+            pm2 restart backend

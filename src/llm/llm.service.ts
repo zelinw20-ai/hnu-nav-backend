@@ -32,17 +32,20 @@ export class llmService{
                         return {reply:res.content,structured:{type:'building',building:collected.get('get_building_info')}}
                     }else if(collected.has('get_route')){
                         return {reply:res.content,structured:{type:'route',route:collected.get('get_route')}}
+                    }else{
+                        return {reply:res.content,structured:{type:'none'}}
                     }
                 }
                 const result=Promise.all(res.tool_calls.map(async (item:any)=>{
                     const arg=JSON.parse(item.function.arguments)
+                    const routeRes=await this.tools.excutors[item.function.name as string](arg)
                     if(item.function.name as string==='get_building_info'||item.function.name as string==='get_route'){
-                        collected.set(item.function.name as string,arg)
+                        collected.set(item.function.name as string,routeRes)
                     }
                     return{
                         role:'tool',
                         tool_call_id:item.id,
-                        content:JSON.stringify(await this.tools.excutors[item.function.name as string](arg))
+                        content:JSON.stringify(routeRes)
                     }
                 }))
                 messages.push({

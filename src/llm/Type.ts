@@ -41,36 +41,25 @@ export type SearchByNameArgs={
 export type SearchByOsmIdArgs={
     osmId:string,
 }
+
+export type structuredBuilding={
+    osmId:string
+    name:string
+    lon:number
+    lat:number
+}
+export type structuredRoute={
+    from:structuredBuilding
+    to:structuredBuilding
+    via?:structuredBuilding[]
+    path:number[][]
+}
+
 export type llmReturn={
     reply:string//回复内容
     structured:{
         type:'none'|'building'|'route',
-        building?:{
-            osmId:string,
-            name?:string,
-            lon?:number,
-            lat?:number,
-        }
-        route?:{
-            from:{
-                osmId:string,
-                name:string,
-                lon:number,
-                lat:number,
-            },
-            via?:Array<{
-                osmId:string,
-                name:string,
-                lon:number,
-                lat:number,
-            }>
-            to:{
-                osmId:string,
-                name:string,
-                lon:number,
-                lat:number,
-            }
-            path:[number,number][]
-        }
+        building?:structuredBuilding,
+        route?:structuredRoute,
     }
 }

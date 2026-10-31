@@ -1,4 +1,4 @@
-import type { Tool,RouteArgs,SearchByNameArgs,SearchByOsmIdArgs,Exectors } from "./Type.js";
+import type { Tool,RouteArgs,SearchByNameArgs,SearchByOsmIdArgs,Exectors,structuredRoute,structuredBuilding } from "./Type.js";
 import { BuildingService } from "../buildings/building.service.js";
 import { RouteService } from "../route/route.service.js";
 import { Injectable } from "@nestjs/common";
@@ -57,7 +57,7 @@ export class tools{
         this.excutors={
             search_poi:(args:SearchByNameArgs)=> this.buildingService.search(args.name),
             get_building_info:(args:SearchByOsmIdArgs)=> this.buildingService.findOne(args.osmId),
-            get_route:async (args:RouteArgs)=> {
+            get_route:async (args:RouteArgs):Promise<structuredRoute>=> {
                 const from=await this.buildingService.findOne(args.start)
                 const to=await this.buildingService.findOne(args.end)
                 let viaRes:Array<[number,number]>=[]
@@ -67,7 +67,11 @@ export class tools{
                   return [building.lon,building.lat]
                 }))
                 }
-                return this.routeService.searchRoad([from.lon,from.lat],[to.lon,to.lat],viaRes)
+                const route=await this.routeService.searchRoad([from.lon,from.lat],[to.lon,to.lat],viaRes)
+                if(route===null){
+                    throw new Error('No route found')
+                }
+                return {from:from,to:to, path:route}
             }
             }
         }

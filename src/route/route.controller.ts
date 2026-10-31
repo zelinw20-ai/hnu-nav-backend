@@ -6,10 +6,10 @@ export class RouteController{
     constructor(private readonly service:RouteService){}
 
     @Post()
-    route(@Body()body:{start:number[],end:number[]}){
+    async route(@Body()body:{start:number[],end:number[],via?:Array<number[]>}){
         return {
             data:{
-                path:this.service.searchRoad(body.start,body.end)
+                path:await this.service.searchRoad(body.start,body.end,body.via)
             }
         }
     }
