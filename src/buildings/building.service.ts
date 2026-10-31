@@ -11,7 +11,7 @@ export class BuildingService{
         private readonly repo:Repository<Buildings>)
         {}
     
-        
+        //
         findAll(){
             return this.repo.find()
         }
