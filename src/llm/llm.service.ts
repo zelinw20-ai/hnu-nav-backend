@@ -19,17 +19,26 @@ export class llmService{
     
     async chat(messages:ChatMessage[],maxTryCount:number=8):Promise<llmReturn>{
         console.log(messages)
-        const toolCalled=new Set<string>()
+        const collected=new Map<string,any>()
         while(maxTryCount>0){
             maxTryCount--
             try{
                 const res=await this.callLLM(messages)
+                console.log(res.tool_calls,maxTryCount)
                 if(!res.tool_calls){
-                    return {reply:res.content,structured:{type:'none'}}
+                    if(collected.size===0){
+                        return {reply:res.content,structured:{type:'none'}}
+                    }else if(collected.has('get_building_info')){
+                        return {reply:res.content,structured:{type:'building',building:collected.get('get_building_info')}}
+                    }else if(collected.has('get_route')){
+                        return {reply:res.content,structured:{type:'route',route:collected.get('get_route')}}
+                    }
                 }
-                
                 const result=Promise.all(res.tool_calls.map(async (item:any)=>{
                     const arg=JSON.parse(item.function.arguments)
+                    if(item.function.name as string==='get_building_info'||item.function.name as string==='get_route'){
+                        collected.set(item.function.name as string,arg)
+                    }
                     return{
                         role:'tool',
                         tool_call_id:item.id,

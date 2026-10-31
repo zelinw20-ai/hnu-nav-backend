@@ -47,9 +47,9 @@ export type llmReturn={
         type:'none'|'building'|'route',
         building?:{
             osmId:string,
-            name:string,
-            lon:number,
-            lat:number,
+            name?:string,
+            lon?:number,
+            lat?:number,
         }
         route?:{
             from:{
