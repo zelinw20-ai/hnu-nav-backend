@@ -23,7 +23,7 @@ jobs:
           SOURCE: "dist/"
           REMOTE_HOST: ${{ secrets.SERVER_HOST}}      # 106.14.198.101
           REMOTE_USER: root
-          TARGET: "/opt/hnu-backend/dist"
+          TARGET: "/opt/backend/dist"
 
       # ② 传 public（road.geojson，别漏！）
       - uses: easingthemes/ssh-deploy@v6
