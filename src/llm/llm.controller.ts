@@ -1,7 +1,8 @@
-import { Controller, Get,Post,Body } from "@nestjs/common";
+import { Controller, Get,Post,Body, Res } from "@nestjs/common";
 import { llmService } from "./llm.service.js";
 import type {ChatMessage} from "./llm.service.js";
 import { HttpException,HttpStatus } from "@nestjs/common";
+import type { Response } from "express";
 
 @Controller('llm')
 export class llmController{
@@ -18,5 +19,12 @@ export class llmController{
         return {
                 response:res
         }
+    }
+    @Post('chatstream')
+    async chatStream(@Body()messages:ChatMessage[],@Res() res:Response){
+        if(messages.length===0){
+            throw new HttpException('No messages',HttpStatus.BAD_REQUEST)
+        }
+        await this.llmService.chatStream(messages,res)
     }
 }

@@ -12,7 +12,7 @@ export class tools{
     "type": "function",
     "function": {
       "name": "search_poi",
-      "description": "按楼名/地点名模糊搜索，返回真实 osmId 和坐标。用户要找某栋楼或某个地点时调用。绝不自己编 osmId。",
+      "description": "按楼名/地点名模糊搜索，返回真实 osmId 和名称。用户要找某栋楼或某个地点时调用。绝不自己编 osmId。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -43,7 +43,7 @@ export class tools{
     "type": "function",
     "function": {
       "name": "get_building_info",
-      "description": "按 坐标 查询某栋楼的详细信息（名称/坐标/描述）。",
+      "description": "按 osmId 查询某栋楼的详细信息（名称/坐标/描述）。",
       "parameters": {
         "type": "object",
         "properties": {

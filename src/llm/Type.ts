@@ -63,3 +63,9 @@ export type llmReturn={
         route?:structuredRoute,
     }
 }
+
+export type ToolItem={
+    id:string
+    name:string
+    args:string
+}
